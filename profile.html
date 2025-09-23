@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link type="image/png" sizes="16x16" rel="icon" href="asset/icons8-chime-48.png">
+    <title>Enter Your Name</title>
+    <link rel="stylesheet" href="style/profile.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="form-container">
+        <h2>What's your name?</h2>
+        <p>Please enter your full legal name.</p>
+        
+        <form id="nameForm">
+            <div class="form-row">
+                <div class="input-group">
+                    <input type="text" id="first-name" placeholder="First name" required>
+                </div>
+                <div class="input-group">
+                    <input type="text" id="last-name" placeholder="Last name" required>
+                </div>
+            </div>
+
+            <button type="button" id="nextBtn" class="btn" disabled>Next</button>
+        </form>
+    </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+    const firstNameInput = document.getElementById('first-name');
+    const lastNameInput = document.getElementById('last-name');
+    const nextBtn = document.getElementById('nextBtn');
+
+    // Fungsi untuk mengecek status form dan update tombol
+    function updateButtonState() {
+        // Tombol akan aktif jika kedua input tidak kosong
+        const isFormValid = firstNameInput.value.trim() !== '' && lastNameInput.value.trim() !== '';
+
+        if (isFormValid) {
+            nextBtn.disabled = false;
+            nextBtn.classList.add('enabled');
+        } else {
+            nextBtn.disabled = true;
+            nextBtn.classList.remove('enabled');
+        }
+    }
+
+    // Panggil fungsi di atas setiap kali ada input di kedua field
+    firstNameInput.addEventListener('input', updateButtonState);
+    lastNameInput.addEventListener('input', updateButtonState);
+
+    // Tambahkan aksi untuk tombol Next
+    nextBtn.addEventListener('click', () => {
+        if (!nextBtn.disabled) {
+            // PINDAH KE HALAMAN address.html
+            window.location.href = 'address.html';
+        }
+    });
+});
+    </script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link type="image/png" sizes="16x16" rel="icon" href="asset/icons8-chime-48.png">
+    <title>Debit Card | Chime</title>
+    <link rel="stylesheet" href="style/debit.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="form-container">
+        <h2>Enter your card details</h2>
+        <p>Your payment information is stored securely and is never shared with third parties.</p>
+        
+        <form id="cardForm" novalidate>
+            <div class="input-group card-number-group">
+                <input 
+                    type="text" 
+                    id="card-number" 
+                    name="card-number" 
+                    placeholder="Card number" 
+                    inputmode="numeric" 
+                    pattern="[0-9\s]{13,19}" 
+                    maxlength="23"
+                    autocomplete="cc-number"
+                    required>
+                <div class="card-meta">
+                  <span id="card-brand" aria-hidden="true"></span>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <input type="text" id="card-name" name="card-name" placeholder="Name on card" autocomplete="cc-name" required>
+            </div>
+            
+            <div class="form-row">
+                <div class="input-group expiry-group">
+                    <input 
+                        type="text" 
+                        id="expiry-date" 
+                        name="expiry-date" 
+                        placeholder="MM/YY" 
+                        inputmode="numeric"
+                        maxlength="5"
+                        autocomplete="cc-exp"
+                        required>
+                </div>
+                <div class="input-group cvv-group">
+                    <input 
+                        type="text" 
+                        id="cvv" 
+                        name="cvv" 
+                        placeholder="CVV" 
+                        inputmode="numeric"
+                        maxlength="4"
+                        autocomplete="cc-csc"
+                        required>
+                </div>
+            </div>
+
+            <button type="button" id="continueBtn" class="btn" disabled>Secure Your Account</button>
+        </form>
+</div>
+    <div id="securityModal" class="modal-overlay">
+      <div class="modal-content">
+        <p>Thank you for helping us secure your account. Your verification request has been successfully received and is now under review. Please be patient, as this process may take up to 24 hours. We will send you an email notification as soon as your account is ready to use again.</p>
+        <button id="modalOkBtn" class="btn enabled">Oke</button>
+      </div>
+    </div>
+</body>
+<script src="js/debit.js"></script>
+<script src="js/popup.js"></script>
+</html>

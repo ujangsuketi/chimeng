@@ -1,0 +1,114 @@
+/* --- Global Styles & Font --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #112D20; /* Dark green background */
+    color: #e0e0e0;
+    display: flex;
+    justify-content: center;
+}
+
+/* --- Form Container --- */
+.form-container {
+    margin-top: 40px;
+    background-color: #0C1C14; /* Slightly lighter dark green */
+    padding: 30px;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    width: 100%;
+    max-width: 600px;
+}
+
+h2 {
+    color: #ffffff;
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    text-align: left;
+}
+
+p {
+    color: #a0b0ab;
+    font-size: 14px;
+    margin-bottom: 32px;
+    line-height: 1.5;
+    text-align: left;
+}
+
+/* --- Input Fields & Select --- */
+.input-group {
+    margin-bottom: 16px;
+    width: 100%;
+}
+
+input[type="text"],
+select {
+    width: 100%;
+    padding: 14px 16px;
+    background-color: transparent;
+    border: 1px solid #4a5c58;
+    border-radius: 8px;
+    color: #e0e0e0;
+    font-size: 16px;
+    font-family: 'Inter', sans-serif;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+input::placeholder {
+    color: #889994;
+}
+
+input:focus,
+select:focus {
+    outline: none;
+    border-color: #57a993; /* Brighter green on focus */
+    box-shadow: 0 0 0 3px rgba(87, 169, 147, 0.2);
+}
+
+/* --- Two-column Layout for City/State --- */
+.form-row {
+    display: flex;
+    gap: 16px; /* Space between City and State */
+}
+
+/* --- Custom Dropdown Arrow --- */
+select {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%23a0b0ab' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 16px center;
+    background-size: 1em;
+}
+
+select option {
+    background-color: #2a3c38;
+    color: #e0e0e0;
+}
+
+/* --- Button --- */
+button {
+    width: 100%;
+    padding: 14px 16px;
+    background-color: #4a5c58;
+    border: none;
+    border-radius: 8px;
+    color: #a0b0ab;
+    font-size: 16px;
+    font-weight: 500;
+    font-family: 'Inter', sans-serif;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    margin-top: 16px;
+}
+
+button:hover {
+    background-color: #22C577;
+    color: #ffffff;
+}

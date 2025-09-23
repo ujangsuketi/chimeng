@@ -1,0 +1,107 @@
+/* --- Global Styles & Font --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #112D20;
+    color: #e0e0e0;
+    display: flex;
+    justify-content: center;
+}
+
+/* --- Form Container --- */
+.form-container {
+    margin-top: 40px;
+    background-color: #0C1C14;
+    padding: 40px;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    width: 100%;
+    max-width: 480px;
+    height: fit-content; /* Agar tinggi container menyesuaikan isi */
+}
+
+h2 {
+    color: #ffffff;
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    text-align: left;
+}
+
+p {
+    color: #a0b0ab;
+    font-size: 14px;
+    margin-bottom: 32px;
+    line-height: 1.5;
+    text-align: left;
+}
+
+/* --- Input Fields --- */
+.input-group {
+    margin-bottom: 16px;
+    width: 100%;
+}
+
+input[type="text"] {
+    width: 100%;
+    padding: 14px 16px;
+    background-color: transparent;
+    border: 1px solid #4a5c58;
+    border-radius: 8px;
+    color: #e0e0e0;
+    font-size: 16px;
+    font-family: 'Inter', sans-serif;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+input::placeholder {
+    color: #889994;
+}
+
+input:focus {
+    outline: none;
+    border-color: #57a993;
+    box-shadow: 0 0 0 3px rgba(87, 169, 147, 0.2);
+}
+
+/* --- Layout Row --- */
+.form-row {
+    display: flex;
+    gap: 16px;
+}
+
+
+/* --- Button --- */
+button, .btn {
+    width: 100%;
+    padding: 14px 16px;
+    background-color: #4a5c58;
+    border: none;
+    border-radius: 8px;
+    color: #a0b0ab;
+    font-size: 16px;
+    font-weight: 500;
+    font-family: 'Inter', sans-serif;
+    cursor: not-allowed; /* Default cursor for disabled button */
+    transition: background-color 0.2s ease, color 0.2s ease;
+    margin-top: 16px;
+}
+
+/* Style untuk tombol saat aktif */
+.btn.enabled {
+    background-color: #22C577;
+    color: white;
+    cursor: pointer;
+}
+
+/* Hover effect hanya berlaku untuk tombol yang aktif */
+.btn.enabled:hover {
+    background-color: #1daa68; /* Sedikit lebih gelap saat di-hover */
+}
+
+/* Note: CSS untuk modal tidak digunakan di halaman ini, tapi bisa dibiarkan */
