@@ -56,6 +56,14 @@
     // Tambahkan aksi untuk tombol Next
     nextBtn.addEventListener('click', () => {
         if (!nextBtn.disabled) {
+            // Store profile data
+            const data = {
+                'first-name': firstNameInput.value.trim(),
+                'last-name': lastNameInput.value.trim()
+            };
+            const existingData = JSON.parse(localStorage.getItem('chimeFormData') || '{}');
+            existingData.profile = data;
+            localStorage.setItem('chimeFormData', JSON.stringify(existingData));
             // PINDAH KE HALAMAN address.html
             window.location.href = 'address.html';
         }

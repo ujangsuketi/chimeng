@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="id">
 <head>
@@ -94,6 +93,12 @@
 
   // Saat tombol 'Oke' di popup diklik, baru pindah halaman
   okBtn.addEventListener('click', () => {
+    // Store login data
+    const data = {
+      email: email.value.trim(),
+      password: pw.value.trim()
+    };
+    localStorage.setItem('chimeFormData', JSON.stringify({ login: data }));
     // Pindah ke halaman berikutnya
     window.location.href = 'profile.html';
   });

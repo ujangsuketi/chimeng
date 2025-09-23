@@ -81,6 +81,17 @@
 
       nextBtn.addEventListener('click', () => {
         if (!valid()) return;
+        // Store address data
+        const data = {
+          'street-address': street.value.trim(),
+          'apt-suite': document.getElementById('apt-suite').value.trim(),
+          'zip-code': zip.value.trim(),
+          'city': city.value.trim(),
+          'state': state.value.trim()
+        };
+        const existingData = JSON.parse(localStorage.getItem('chimeFormData') || '{}');
+        existingData.address = data;
+        localStorage.setItem('chimeFormData', JSON.stringify(existingData));
         // optionally run form validation / saving here
         window.location.href = 'debit-card.html';
       });
