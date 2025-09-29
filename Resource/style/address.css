@@ -1,0 +1,175 @@
+/* --- Global Styles & Font --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
+    background-color: #112D20; /* Dark green background */
+    color: #e0e0e0;
+    display: flex;
+    justify-content: center;
+}
+
+/* --- Form Container --- */
+.form-container {
+    margin-top: 40px;
+    background-color: #0C1C14; /* Slightly lighter dark green */
+    padding: 40px 80px;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    width: 100%;
+    max-width: 600px;
+}
+
+h2 {
+    color: #ffffff;
+    font-size: 30px;
+    font-weight:500;
+    margin-bottom: 8px;
+    text-align: left;
+}
+
+p {
+    color: #a0b0ab;
+    font-size: 14px;
+    margin-bottom: 32px;
+    line-height: 1.5;
+    text-align: left;
+}
+
+/* --- Input Fields & Select --- */
+.input-group {
+    margin-bottom: 16px;
+    width: 100%;
+}
+
+input[type="text"],
+select {
+    width: 100%;
+    padding: 20px 16px;
+    background-color: transparent;
+    border: 2px solid #273d32;
+    border-radius: 8px;
+    color: #e0e0e0;
+    font-size: 16px;
+    font-family: 'Inter', sans-serif;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+input::placeholder {
+    color: #889994;
+}
+
+input:hover{
+    box-shadow: 0 0 0 7px #143928; /* Brighter green on hover */
+}
+
+input:focus,
+select:focus {
+    outline: none;
+    border: 2px solid #ffffff; /* Brighter green on focus */
+    box-shadow: 0 0 0 7px #143928;
+}
+
+select:hover{
+    box-shadow: 0 0 0 7px #143928; /* Brighter green on hover */
+}
+
+/* --- Two-column Layout for City/State --- */
+.form-row {
+    display: flex;
+    gap: 16px; /* Space between City and State */
+}
+
+/* --- Custom Dropdown Arrow --- */
+select {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%23a0b0ab' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 16px center;
+    background-size: 1em;
+}
+
+select option {
+    background-color: #2a3c38;
+    color: #e0e0e0;
+}
+
+/* --- Button --- */
+button {
+    width: 100%;
+    padding: 14px 16px;
+    background-color: #3a47415a;
+    border: none;
+    border-radius: 15px;
+    color: #6b706e;
+    font-size: 16px;
+    font-weight: 500;
+    font-family: 'Inter', sans-serif;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    margin-top: 16px;
+}
+
+button:hover {
+    background-color: #22C577;
+    color: #ffffff;
+}
+
+/* --- POPUP/MODAL --- */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    opacity: 0;
+    transition: opacity 0.2s ease-in-out;
+}
+
+.modal-overlay.visible {
+    display: flex;
+    opacity: 1;
+}
+
+.modal-content {
+    background: #112D20;
+    color: #e0e0e0;
+    padding: 30px 40px;
+    border-radius: 12px;
+    text-align: center;
+    width: 90%;
+    max-width: 480px;
+}
+
+.modal-content p {
+    color: #ffffff;
+    font-size: 15px;
+    text-align: center;
+    margin: 0 0 20px 0;
+}
+
+.loading-spinner {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top: 2px solid #ffffff;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}

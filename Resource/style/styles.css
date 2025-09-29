@@ -1,0 +1,221 @@
+:root{
+  --bg:#0C1C14;
+  --panel:#0b1d17;
+  --input:#0C1C14;
+  --muted:#ffffff;
+  --accent:#2fe08c;
+  --outline:#ffffff;
+  --text:#ffffff;
+  --btn:#22C577;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+.center{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:48px 20px;
+}
+
+.card{
+  width:420px;
+  max-width:92vw;
+  text-align:center;
+}
+
+
+
+.logo{ text-align:center;
+  margin:6px 0 26px; 
+}
+
+.logo img{
+  width:120px; 
+  max-width:78%;
+  height:auto;
+  display:flex;
+  margin-bottom: 45px;
+}
+
+
+.field{
+  display:block;
+  text-align:left;
+  margin-bottom:18px;
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+}
+
+.labelText{
+  display:block;
+  margin-bottom:6px;
+  color:var(--muted);
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  font-size:13px
+}
+
+.field input{
+  width:100%;
+  padding:20px 18px;
+  border-radius:10px;
+  border:2px solid #273d32;
+  background:var(--input);
+  color:var(--text);
+  outline:none;
+  font-size:15px;
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  transition:box-shadow .14s, border-color .14s;
+}
+.field input:hover{
+  box-shadow: 0 0 0 8px #143928; /* Brighter green on hover */
+}
+.field input:focus{
+  box-shadow:0 0 0 8px rgba(46, 224, 141, 0.137);
+  border-color:var(--outline);
+}
+
+.pwwrap{
+  position:relative}
+.pwwrap .eye{
+  position:absolute;
+  right:10px;
+  top:50%;
+  transform:translateY(-50%);
+  background:transparent;
+  border:none;
+  color:var(--muted);
+  padding:8px;
+  border-radius:8px;
+  cursor:pointer;
+}
+.pwwrap .eye.active{color:var(--accent)}
+
+.btn{
+  display:block;
+  width:100%;
+  margin-top:6px;
+  padding:14px 18px;
+  border-radius:10px;
+  border:none;
+  background:rgba(255, 255, 255, 0.06);
+  color:rgba(255,255,255,0.6);
+  font-family: 'Inter', sans-serif;
+  font-weight:600;
+  cursor:not-allowed;
+  transition:background .12s, color .12s;
+}
+.btn.enabled{
+  background:#22C577;
+  color:#f7fff9;
+  cursor:pointer;
+  box-shadow:0 6px 20px rgba(0,0,0,0.35);
+}
+
+.tos{
+  color:var(--muted);
+  font-size:14px;
+  font-weight: bold;
+  margin:20px 0 40px;
+  line-height:1.45;
+  text-align:left;
+}
+
+.links{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  text-align:left
+}
+.links a{
+  color:var(--muted);
+  text-decoration:underline;
+  font-size:14px;
+  font-weight: bold;
+  text-underline-offset:3px;
+}
+
+.footer{margin-top:50px;
+  text-align:left;
+  font-size:13px;
+  color:rgba(255, 255, 255, 0.801)
+}
+
+.legal{margin-top:8px;
+  line-height:1.35;
+  color:rgba(245, 245, 245, 0.846)
+}
+
+  @media(max-height:700px){
+  .center{padding:18px}
+  .logo{font-size:40px}
+}
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    opacity: 0;
+    transition: opacity 0.2s ease-in-out;
+}
+.btn-enabled{
+  background-color: #22C577;
+  color: #ffffff;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.20);
+}
+
+.modal-overlay.visible {
+    display: flex;
+    opacity: 1;
+}
+
+.modal-content {
+    background: #2a3c38;
+    color: #e0e0e0;
+    padding: 30px 40px;
+    border-radius: 15px;
+    text-align: center;
+    width: 90%;
+    max-width: 480px;
+}
+
+.modal-content p {
+    color: #ffffff;
+    font-family: 'Inter', sans-serif;
+    font-size: 1rem;
+    font-weight: 500;
+    margin: 0 0 20px 0;
+}
+
+.loading-spinner {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top: 2px solid #ffffff;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
